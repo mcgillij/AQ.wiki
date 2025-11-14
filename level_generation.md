@@ -42,7 +42,7 @@ Level generation is intentionally deterministic and seeded by `map_hash`. Re-run
 ```mermaid
 flowchart TD
 	Start([Start Node]) --> L1[Depth 1: 2 nodes]
-	L1 -->|1 -> 2| L2[Depth 2: 4 nodes]
+	L1 -->|1 to 2| L2[Depth 2: 4 nodes]
 	L2 -->|connects| L3[Depth 3: 3 nodes]
 	L3 --> L4[Final Depth: 1 node (Boss)]
 
@@ -52,6 +52,16 @@ flowchart TD
 
 	classDef default fill:#fff,stroke:#333,stroke-width:1px;
 ```
+
+	If your renderer can't display Mermaid diagrams (some static renderers/previewers have limited support), here's an ASCII fallback showing the same branching and extra parent links:
+
+	Start Node
+		└─ Depth 1: 2 nodes
+			 ├─ Depth 2: 4 nodes
+			 │   └─ Depth 3: 3 nodes
+			 │      └─ Final Depth: 1 node (Boss)
+			 └─ Extra parent links: Depth 1 can link to Depth 3, Depth 2 can link to Final Depth (probabilistic)
+
 
 ## LLM-friendly anchors (index these for quick lookup)
 - `LevelGenerator.generate_level(params)` — top-level call; use for consistent re-generation and tests.

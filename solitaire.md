@@ -30,12 +30,17 @@ This page explains the architecture and mechanisms used by the Solitaire impleme
 - Sound escalation via `SoundManager` improves perceived response.
 
 ### Auto-complete deep-dive (how it works)
-- Sequence: `start_auto_complete()` -> `_auto_complete_next_card()` -> `_auto_complete_move_card_to_foundation()` -> `check_win()`
-- The auto-complete loop is async; it searches for playable cards (waste first, then tableau) and calls `_auto_complete_move_card_to_foundation()` for each move. That function:
 	- Updates the game state (removes the card from stock/waste/tableau)
 	- Adds the card to the foundation data structure (`foundations[f_idx]`)
 	- Creates a real movement tween so visual effects (trails, particles) can follow the motion
 
+Note: If your renderer can't display Mermaid diagrams, here's an ASCII fallback for the auto-complete sequence:
+
+- Player clicks auto-complete button
+- `Solitaire` sets `auto_complete_in_progress = true` and disables input
+- `_auto_complete_next_card()` finds a playable card and gets its `CardDisplay`
+- `Solitaire` calls `_auto_complete_move_card_to_foundation()` which updates state and creates a tween
+- Tween animates card to foundation and on finish `check_win()` runs and the loop repeats
 Example: `_auto_complete_move_card_to_foundation(card_display, f_idx)` (see `res://Solitaire/solitaire.gd`)
 ```gdscript
 _auto_complete_move_card_to_foundation(display, f_idx):
@@ -149,9 +154,11 @@ sequenceDiagram
 	Auto->>S: _auto_complete_move_card_to_foundation(display, idx)
 	S->>Sound: _play_autocomplete_move_sound()
 	S->>Display: _add_card_trail() / _add_sparkle_particles()
-	S->>Tween: _create_card_tween(Display) -> animate position
+	S->>Tween: _create_card_tween(Display)
+	Tween->>Display: animate position
 	Tween-->>Display: (tween finishes)
-	Display->>S: (callback) check_win(); _auto_complete_next_card()
+	Display->>S: (callback) check_win()
+	S->>Auto: _auto_complete_next_card()
 ```
 
 Notes:
@@ -170,7 +177,8 @@ sequenceDiagram
 	C->>D: card_drag_moved (mouse)
 	D->>S: find drop target
 	alt valid foundation target
-		D->>S: on_drag_ended -> move_card_to_foundation(card_display, f_idx)
+		D->>S: on_drag_ended
+		S->>S: move_card_to_foundation(card_display, f_idx)
 		S->>GameState: record move
 		S->>Display: position = _foundation_position(f_idx)
 		S->>Tween: pop animation (scale + sound)
@@ -210,7 +218,8 @@ sequenceDiagram
 	participant S as Solitaire
 	participant D as CardDisplay
 	Pool->>S: pre-allocate displays on startup
-	S->>Pool: _get_card_display_from_pool() -> D
+	S->>Pool: _get_card_display_from_pool()
+	Pool->>D: return display
 	S->>D: set properties (card, pos)
 	S->>UI: show display
 	UI->>S: when done, call _return_card_display_to_pool(D)

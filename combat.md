@@ -27,13 +27,23 @@ sequenceDiagram
     participant Queue as CommandQueue
     participant Effect as EffectResource
     UI->>CombatManager: CombatManager.resolve_ability_usage(ability, mana)
-    CombatManager->>CombatManager: merge_effects(); update_cooldowns()
+    CombatManager->>CombatManager: merge_effects()
+    CombatManager->>CombatManager: update_cooldowns()
     CombatManager->>Queue: queue_command(UniversalEffectCommand(res, ctx))
     CombatManager->>Queue: process_queue()
     Queue->>Effect: EffectResource.execute(context)
     Effect-->>CombatManager: apply_damage_with_checks()
     CombatManager->>EventBus: publish_combat_log("…")
 ```
+
+Note: If your viewer doesn't support Mermaid diagram rendering, here's a plain sequence of the same steps.
+
+- UI calls `CombatManager.resolve_ability_usage(ability, mana)`
+- `CombatManager` runs `merge_effects()` then `update_cooldowns()`
+- `CombatManager` enqueues `UniversalEffectCommand(EffectResource, ctx)` and calls `process_queue()`
+- `CommandQueue` processes the command and calls `EffectResource.execute(context)`
+- `EffectResource` runs effects which call `apply_damage_with_checks()` on `CombatManager` and then `CombatManager` publishes combat logs
+
 
 More detailed command -> resource sequence:
 ```mermaid
