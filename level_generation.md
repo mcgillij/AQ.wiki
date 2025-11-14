@@ -41,16 +41,16 @@ Level generation is intentionally deterministic and seeded by `map_hash`. Re-run
 
 ```mermaid
 flowchart TD
-	Start([Start Node]) --> L1[Depth 1: 2 nodes]
-	L1 -->|1 to 2| L2[Depth 2: 4 nodes]
-	L2 -->|connects| L3[Depth 3: 3 nodes]
-	L3 --> L4[Final Depth: 1 node (Boss)]
+Start([Start Node]) --> L1[Depth 1: 2 nodes]
+L1 -->|1 to 2| L2[Depth 2: 4 nodes]
+L2 -->|connects| L3[Depth 3: 3 nodes]
+L3 --> L4[Final Depth: 1 node - Boss]
 
-	%% Extra parent links (probabilistic)
-	L1 -.-> L3
-	L2 -.-> L4
+%% Extra parent links (probabilistic)
+L1 -.-> L3
+L2 -.-> L4
 
-	classDef default fill:#fff,stroke:#333,stroke-width:1px;
+classDef default fill:#fff,stroke:#333,stroke-width:1px;
 ```
 
 	If your renderer can't display Mermaid diagrams (some static renderers/previewers have limited support), here's an ASCII fallback showing the same branching and extra parent links:
