@@ -1,0 +1,94 @@
+# Manifest of documentation pages (automatically generated from docs_toc.txt)
+# Fields: file: relative path, title: doc title for indexing, description: optional
+
+pages:
+  - file: Documentation/abilities.md
+    title: Abilities
+  - file: Documentation/ai.md
+    title: AI (VS Mode)
+  - file: Documentation/backend.md
+    title: Backend Server
+  - file: Documentation/buffs.md
+    title: Buffs
+  - file: Documentation/characters.md
+    title: Characters
+  - file: Documentation/codemap.md
+    title: Code Map — Project Overview
+  - file: Documentation/combat.md
+    title: Combat
+  - file: Documentation/combat_commands.md
+    title: Combat Commands & Queues
+  - file: Documentation/combat_vfx.md
+    title: Combat Visual Effects (VFX)
+  - file: Documentation/consumables.md
+    title: Consumables
+  - file: Documentation/dice_rolls.md
+    title: Dice Rolls
+  - file: Documentation/effect_resource.md
+    title: EffectResource
+  - file: Documentation/effects.md
+    title: Effects
+  - file: Documentation/environment.md
+    title: Environmental Effects
+  - file: Documentation/equipment.md
+    title: Equipment
+  - file: Documentation/eventbus_reference.md
+    title: EventBus Reference
+  - file: Documentation/events.md
+    title: Events
+  - file: Documentation/formatting_guidelines.md
+    title: Formatting Guidelines
+  - file: Documentation/gdm.md
+    title: GDM — Global Data Manager
+  - file: Documentation/grid_deep_dive.md
+    title: Grid Deep Dive
+  - file: Documentation/grid_optimizations.md
+    title: Grid optimizations (Normal Mode)
+  - file: Documentation/history.md
+    title: History
+  - file: Documentation/index.md
+    title: Documentation Index
+  - file: Documentation/items.md
+    title: Items
+  - file: Documentation/level_generation.md
+    title: Level Generation
+  - file: Documentation/llm-indexing.md
+    title: LLM Indexing & Doc Metadata
+  - file: Documentation/loot_manager.md
+    title: LootManager
+  - file: Documentation/managers.md
+    title: Managers
+  - file: Documentation/monsters.md
+    title: Monsters
+  - file: Documentation/normal_mode.md
+    title: Normal Mode (Puzzle)
+  - file: Documentation/patterns.md
+    title: Patterns & Godot 4 Best Practices
+  - file: Documentation/patterns_adventure.md
+    title: Adventure Mode Patterns
+  - file: Documentation/project_godot.md
+    title: project.godot & Autoloads
+  - file: Documentation/pvp.md
+    title: Player vs Player
+  - file: Documentation/quests.md
+    title: Quests
+  - file: Documentation/shaders.md
+    title: Shaders
+  - file: Documentation/skillchecks.md
+    title: SkillChecks
+  - file: Documentation/skills.md
+    title: Skills
+  - file: Documentation/solitaire.md
+    title: Solitaire — Hidden game
+  - file: Documentation/stats.md
+    title: Stats
+  - file: Documentation/steamworks.md
+    title: Steamworks
+  - file: Documentation/transmogrify.md
+    title: Transmogrify
+  - file: Documentation/tutorial.md
+    title: Tutorial
+  - file: Documentation/vs_mode.md
+    title: Vs Mode (Adventure)
+  - file: Documentation/worldmap.md
+    title: WorldMap
